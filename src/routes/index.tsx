@@ -14,20 +14,19 @@ import { useContactModal } from "@/hooks/use-contact-modal";
 import { projects } from "@/lib/data";
 import { site } from "@/lib/site";
 import { formatPostDate, posts } from "@/lib/posts";
+import { pageSeo } from "@/lib/seo";
+
+const seo = pageSeo({
+  title: "Rohan Patel — Software Engineer | Full-Stack, DevOps & Applied AI",
+  description:
+    "Software Engineer building production systems from interface to infrastructure. Author of Hired by an Algorithm.",
+  path: "/",
+});
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      {
-        title:
-          "Rohan Patel — Software Engineer | Full-Stack, DevOps & Applied AI",
-      },
-      {
-        name: "description",
-        content:
-          "Software Engineer building production systems from interface to infrastructure. Author of Hired by an Algorithm.",
-      },
-    ],
+    meta: seo.meta,
+    links: seo.links,
   }),
   component: Index,
 });
@@ -39,10 +38,7 @@ function Hero() {
   const { open } = useContactModal();
 
   useEffect(() => {
-    const timer = setInterval(
-      () => setIndex((prev) => (prev + 1) % words.length),
-      2500,
-    );
+    const timer = setInterval(() => setIndex((prev) => (prev + 1) % words.length), 2500);
     return () => clearInterval(timer);
   }, []);
 
@@ -66,14 +62,8 @@ function Hero() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const springCfg = { damping: 28, stiffness: 120 };
-  const rotateY = useSpring(
-    useTransform(mouseX, [-0.5, 0.5], [-6, 6]),
-    springCfg,
-  );
-  const rotateX = useSpring(
-    useTransform(mouseY, [-0.5, 0.5], [4, -4]),
-    springCfg,
-  );
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), springCfg);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), springCfg);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (!tilt) return;
@@ -102,11 +92,7 @@ function Hero() {
       </div>
 
       <motion.div
-        style={
-          tilt
-            ? { y, opacity, scale, rotateX, rotateY }
-            : { opacity }
-        }
+        style={tilt ? { y, opacity, scale, rotateX, rotateY } : { opacity }}
         className="relative z-10 flex flex-1 flex-col justify-between text-center sm:block sm:flex-none sm:justify-start sm:pb-36"
       >
         <motion.p
@@ -206,10 +192,10 @@ function Hero() {
           >
             <Magnetic>
               <Link
-                to="/about"
+                to="/projects"
                 className="inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground sm:w-auto sm:py-3"
               >
-                About me
+                View work
               </Link>
             </Magnetic>
             <Magnetic>
@@ -303,9 +289,8 @@ function BookDeck() {
         />
         <Reveal delay={0.2}>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Distilling algorithmic applicant tracking systems into concrete
-            document engineering contracts. Explore interactive execution
-            modules from the book — or read it on Amazon.
+            Distilling algorithmic applicant tracking systems into concrete document engineering
+            contracts. Explore interactive execution modules from the book — or read it on Amazon.
           </p>
         </Reveal>
         <Reveal delay={0.25}>
@@ -337,12 +322,8 @@ function BookDeck() {
                     }`}
                   >
                     <div className="flex w-full items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-accent">
-                        RULE {r.id}
-                      </span>
-                      {activeTab === i && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      )}
+                      <span className="font-mono text-xs font-bold text-accent">RULE {r.id}</span>
+                      {activeTab === i && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
                     </div>
                     <span className="mt-1 font-display text-base font-semibold sm:text-lg">
                       {r.title}
@@ -354,9 +335,7 @@ function BookDeck() {
             </div>
 
             <div className="mt-8 rounded-xl border border-border/40 bg-muted/40 p-4">
-              <p className="text-xs italic text-muted-foreground">
-                "{rule.blurb}"
-              </p>
+              <p className="text-xs italic text-muted-foreground">"{rule.blurb}"</p>
             </div>
           </div>
 
@@ -418,8 +397,7 @@ function Index() {
 
           <Reveal delay={0.12}>
             <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-muted-foreground sm:text-base">
-              Building systems that stay reliable under pressure — from
-              interface to infrastructure.
+              Building systems that stay reliable under pressure — from interface to infrastructure.
             </p>
           </Reveal>
 
@@ -427,18 +405,15 @@ function Index() {
             <div className="md:col-span-7">
               <Reveal delay={0.18}>
                 <p className="text-base font-light leading-[1.75] text-muted-foreground sm:text-lg sm:leading-[1.7]">
-                Built at{" "}
-                <span className="font-medium text-foreground">
-                  Praalak Tech Solutions
-                </span>{" "}
-                and contributed research software at the{" "}
+                  Built at{" "}
+                  <span className="font-medium text-foreground">Praalak Tech Solutions</span> and
+                  contributed research software at the{" "}
                   <span className="font-medium text-foreground">
                     Physical Research Laboratory [PRL, ISRO]
                   </span>
-                  . I care about the parts most people skip — data models,
-                  failure modes, and the shape of the API — whether the work is
-                  full-stack product, DevOps safety, applied AI, or shipping
-                  beside the people who use it.
+                  . I care about the parts most people skip — data models, failure modes, and the
+                  shape of the API — whether the work is full-stack product, DevOps safety, applied
+                  AI, or shipping beside the people who use it.
                 </p>
 
                 <Link
@@ -455,9 +430,7 @@ function Index() {
               <Reveal delay={0.24}>
                 <div className="flex flex-col gap-8 md:border-l md:border-border md:pl-10">
                   <div>
-                    <p className="text-sm text-foreground">
-                      Software Engineer · Praalak
-                    </p>
+                    <p className="text-sm text-foreground">Software Engineer · Praalak</p>
                     <p className="mt-1 text-sm text-muted-foreground">
                       Research Software Engineer Intern · PRL
                     </p>
@@ -470,8 +443,7 @@ function Index() {
                       Focus
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Full-stack · Backend · DevOps · Applied AI ·
-                      Forward-deployed delivery
+                      Full-stack · Backend · DevOps · Applied AI · Forward-deployed delivery
                     </p>
                   </div>
                 </div>
@@ -551,9 +523,7 @@ function Index() {
                         <span className="text-muted-foreground opacity-70 transition-colors transition-opacity group-hover:opacity-100 group-hover:text-accent">
                           {p.meta}
                         </span>
-                        <span className="font-semibold sm:whitespace-nowrap">
-                          View details →
-                        </span>
+                        <span className="font-semibold sm:whitespace-nowrap">View details →</span>
                       </div>
                     </motion.article>
                   </Tilt>
@@ -579,9 +549,7 @@ function Index() {
                 All essays →
               </Link>
             </div>
-            <h2 className="mt-4 font-display text-4xl sm:text-6xl md:text-7xl">
-              Field notes.
-            </h2>
+            <h2 className="mt-4 font-display text-4xl sm:text-6xl md:text-7xl">Field notes.</h2>
           </Reveal>
           <div className="mt-10 divide-y divide-border border-y border-border">
             {posts.slice(0, 3).map((p, i) => (
@@ -593,7 +561,7 @@ function Index() {
                 >
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                      {formatPostDate(p.date)} · {p.tag}
+                      {formatPostDate(p.date)} · {p.tag} · {p.readingMinutes} min
                     </p>
                     <h3 className="mt-2 font-display text-2xl transition-colors group-hover:text-accent sm:text-3xl">
                       {p.title}
@@ -631,9 +599,7 @@ function Index() {
               <br />
               something<span className="text-accent">.</span>
             </h2>
-            <p className="relative mt-4 max-w-xl text-sm opacity-80 sm:text-base">
-              {site.tagline}
-            </p>
+            <p className="relative mt-4 max-w-xl text-sm opacity-80 sm:text-base">{site.tagline}</p>
             <div className="relative mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
               <Magnetic>
                 <button

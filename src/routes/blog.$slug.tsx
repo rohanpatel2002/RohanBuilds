@@ -1,26 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import {
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 import { Reveal } from "@/components/Motion";
 import { PostCover } from "@/components/PostCover";
-import {
-  formatPostDate,
-  getAdjacentPosts,
-  getPost,
-} from "@/lib/posts";
+import { formatPostDate, getAdjacentPosts, getPost } from "@/lib/posts";
 import { projects } from "@/lib/data";
 import { site } from "@/lib/site";
-import {
-  blogPostingJsonLd,
-  breadcrumbJsonLd,
-  jsonLdScript,
-  pageSeo,
-} from "@/lib/seo";
+import { blogPostingJsonLd, breadcrumbJsonLd, jsonLdScript, pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -44,6 +31,7 @@ export const Route = createFileRoute("/blog/$slug")({
       type: "article",
       publishedTime: post.date,
       tags: [post.tag, ...post.keywords],
+      image: `/writing/${post.slug}.jpg`,
     });
     return {
       meta: seo.meta,
@@ -135,6 +123,8 @@ function Post() {
                 <span className="text-accent">{post.tag}</span>
                 <span aria-hidden>·</span>
                 <span>{formatPostDate(post.date)}</span>
+                <span aria-hidden>·</span>
+                <span>{post.readingMinutes} min read</span>
               </div>
 
               <h1 className="mt-5 font-display text-[clamp(2.4rem,8vw,5.5rem)] leading-[0.92]">

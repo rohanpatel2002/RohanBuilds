@@ -96,8 +96,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head><HeadContent /></head>
-      <body>{children}<Scripts /></body>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
     </html>
   );
 }
@@ -127,8 +132,10 @@ function RootComponent() {
   // Lenis drives smooth scroll; we use its own RAF loop (not framer's) to avoid
   // double-ticking. Framer's useScroll reads native scrollY directly — Lenis
   // patches window.scrollY so both stay in sync with zero jitter.
+  // Skip when the user prefers reduced motion.
   useEffect(() => {
     if (!loaded) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.0,
@@ -174,7 +181,14 @@ function RootComponent() {
       {!loaded && <Loader onComplete={handleLoaderComplete} />}
       <motion.div
         animate={{ opacity: loaded ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{
+          duration:
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? 0
+              : 0.6,
+          ease: "easeOut",
+        }}
         style={{ pointerEvents: loaded ? "auto" : "none" }}
       >
         <PageTransition routeKey={currentPath}>
@@ -187,4 +201,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

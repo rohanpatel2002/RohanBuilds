@@ -184,12 +184,8 @@ export function SiteFooter() {
           </div>
 
           <div className="mt-20 flex flex-wrap justify-center gap-x-12 gap-y-6 font-mono text-xs uppercase tracking-[0.2em] text-background/60 md:mt-32 md:justify-start">
-            {links.map((l) => (
-              <Link
-                key={l.label}
-                to={l.to}
-                className="transition-colors hover:text-background"
-              >
+            {[...links, { label: "Résumé", to: "/resume" as const }].map((l) => (
+              <Link key={l.label} to={l.to} className="transition-colors hover:text-background">
                 {l.label}
               </Link>
             ))}

@@ -16,22 +16,64 @@ export interface Project {
   architecture?: string[];
   stackLayers?: { layer: string; tech: string }[];
   highlights?: string[];
+  /** Section title above highlights — defaults by outbound type if omitted. */
+  highlightsTitle?: string;
   status?: string;
 }
 
-export interface Service {
-  n: string;
-  title: string;
-  body: string;
-}
-
-export interface ProcessStep {
-  n: string;
-  title: string;
-  body: string;
-}
-
 export const projects: Project[] = [
+  {
+    slug: "relay",
+    name: "Relay",
+    tag: "Self-hosted PaaS · Python · K8s",
+    blurb:
+      "A self-hosted PaaS control plane to build, deploy, and manage web services, background workers, and add-ons using Docker and Kubernetes — Git push to live URL, logs, and metrics.",
+    meta: "Open source · FastAPI · React · Docker · K8s",
+    repoUrl: "https://github.com/rohanpatel2002/Relay",
+    roles: ["SWE / SDE", "DevOps", "Full-Stack"],
+    status: "Open source · Docker Compose demo ready",
+    highlightsTitle: "WHAT IT SHIPS",
+    problem:
+      "Teams want Railway/Render-style deploy UX without giving up control of the runtime. Glue scripts around Docker are brittle; full cluster platforms are heavy for demos and small orgs that still need builds, rollbacks, logs, and add-ons.",
+    solution:
+      "Relay is a developer-cloud control plane: JWT orgs and projects, Git or fixture sources, ARQ workers that build images and deploy to Docker or Kubernetes, live WebSocket logs, Docker-stats metrics, Postgres/Redis add-ons with URL injection, env vars, domains, team invites, webhooks, and rollback to a prior live revision.",
+    outcomes: [
+      "End-to-end deploy pipeline: enqueue → build → run → live URL",
+      "Control plane vs data plane split — API/worker/DB vs customer containers",
+      "One dashboard for services, add-ons, logs, metrics, team, and usage",
+    ],
+    highlights: [
+      "Deploy modes: Docker, Kubernetes, or auto (prefer K8s, fall back to Docker)",
+      "Live logs over WebSocket; CPU/memory/network metrics via Docker stats",
+      "One-click Postgres/Redis add-ons with connection URLs injected on deploy",
+      "GitHub push webhooks, in-app notifications, org billing/usage UI",
+      "Revisions with one-click rollback to a previous live image",
+    ],
+    architecture: [
+      "Dashboard (React + Vite) calls FastAPI over REST + WebSocket",
+      "API creates Deployment rows and enqueues ARQ jobs on Redis",
+      "Worker clones Git or copies fixture:// sources, docker builds, then runs or applies",
+      "Runtime: Docker Engine locally or Kubernetes (kind) when configured",
+      "API streams logs and metrics from the Docker socket / cluster",
+    ],
+    stackLayers: [
+      { layer: "API", tech: "Python 3.12 · FastAPI · SQLAlchemy · JWT" },
+      { layer: "Worker", tech: "ARQ · Redis" },
+      { layer: "Core lib", tech: "packages/nexus_core" },
+      { layer: "Dashboard", tech: "React · TypeScript · Vite" },
+      { layer: "Data", tech: "PostgreSQL 16 · Redis 7" },
+      { layer: "Runtime", tech: "Docker · optional Kubernetes (kind)" },
+    ],
+    specs: {
+      Auth: "JWT · orgs · roles",
+      Deploy: "Docker / K8s / auto",
+      Jobs: "ARQ on Redis",
+      Runtime: "docker compose up --build",
+    },
+    codeSnippet: `async def enqueue_deploy(deployment_id: str) -> None:\n\t# HTTP stays fast; builds run on the ARQ worker\n\tdeployment = await repo.get(deployment_id)\n\tdeployment.status = "queued"\n\tawait repo.save(deployment)\n\tawait arq.enqueue("deploy", deployment_id=deployment_id)`,
+    content:
+      "Relay is a self-hosted PaaS-style control plane: the dashboard and API you expect from platforms like Railway or Render, runnable locally with Docker so you can ship builds, deploys, logs, metrics, and add-ons end-to-end.",
+  },
   {
     slug: "ironclad",
     name: "IronClad",
@@ -42,6 +84,7 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/rohanpatel2002/IronClad",
     roles: ["SWE / SDE", "DevOps", "Systems"],
     status: "Open source · monorepo in active build",
+    highlightsTitle: "WHAT IT CATCHES",
     problem:
       "Modern CI pipelines answer whether code compiles, tests pass, and lint is clean. They rarely ask whether a change is semantically dangerous for current production conditions — blast radius, reversibility, or historically bad deploy windows.",
     solution:
@@ -91,6 +134,7 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/rohanpatel2002/Docentra",
     roles: ["AI Engineer", "Backend", "Full-Stack"],
     status: "Open source · Docker Compose ready",
+    highlightsTitle: "WHAT IT ENABLES",
     problem:
       "Teams need meaning-based search over private TXT/PDF libraries without shipping documents into a third-party black box. Keyword search misses intent; managed RAG often means data leaving your boundary.",
     solution:
@@ -139,6 +183,7 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/rohanpatel2002/Tribunal",
     roles: ["AI Engineer", "Full-Stack", "Forward Deployed"],
     status: "Early development · beta targeted Q2 2026",
+    highlightsTitle: "WHAT IT CATCHES",
     problem:
       "AI tools write syntactically impressive code that is often semantically dangerous — migrations that ignore table scale, retries against non-idempotent APIs, config flips with wide blast radius. Linters catch syntax; they miss operational context. Human senior review does not scale with Copilot volume.",
     solution:
@@ -187,10 +232,10 @@ export const projects: Project[] = [
     blurb:
       "A self-published guide on perfecting your resume — covering achievements, experience, and the mechanics of modern algorithmic hiring.",
     meta: "Self-published · Jun 2025",
-    productUrl:
-      "https://www.amazon.in/Hired-Algorithm-Rohan-Patel-ebook/dp/B0FG3DSQ7W",
+    productUrl: "https://www.amazon.in/Hired-Algorithm-Rohan-Patel-ebook/dp/B0FG3DSQ7W",
     roles: ["Systems Thinking", "Research", "Writing"],
     status: "Published",
+    highlightsTitle: "WHAT IT TEACHES",
     problem:
       "Applicants write for humans. Hiring funnels first parse resumes with ATS and ranking systems that flatten layout, map section headers to taxonomies, and weigh proximity of verbs to metrics.",
     solution:
@@ -225,74 +270,4 @@ export const projects: Project[] = [
     content:
       "Hired by an Algorithm is a field guide to how applicant tracking systems and hiring algorithms actually parse resumes. It turns parser quirks into engineering-style contracts.",
   },
-];
-
-/** Kept for the unlinked /services route; not sold as agency offerings on the homepage. */
-export const services: Service[] = [
-  {
-    n: "01",
-    title: "Full-Stack Systems",
-    body: "End-to-end web applications built with React, TypeScript, Node, and Go — engineered for scale and clarity.",
-  },
-  {
-    n: "02",
-    title: "AI Integration",
-    body: "LLMs, RAG, vector search, and LangChain in real products — with guardrails that actually hold.",
-  },
-  {
-    n: "03",
-    title: "Backend & APIs",
-    body: "Django, REST, gRPC, PostgreSQL, MongoDB. Clean contracts, predictable performance, observable systems.",
-  },
-  {
-    n: "04",
-    title: "DevOps & CI/CD",
-    body: "Pipelines, infrastructure, and deployment safety nets so teams ship faster without breaking things.",
-  },
-];
-
-export const processSteps: ProcessStep[] = [
-  {
-    n: "01.",
-    title: "DISCOVER",
-    body: "Understand the problem, the users, and the constraints before writing a single line of code.",
-  },
-  {
-    n: "02.",
-    title: "DESIGN",
-    body: "Map the architecture, data model, and edge cases. Decide what to build — and what not to.",
-  },
-  {
-    n: "03.",
-    title: "BUILD",
-    body: "Ship in tight iterations with tests, types, and observability built in from day one.",
-  },
-  {
-    n: "04.",
-    title: "REFINE",
-    body: "Measure, profile, harden. Polish the rough edges until the product feels inevitable.",
-  },
-];
-
-export const stack = [
-  "TypeScript",
-  "React.js",
-  "Node.js",
-  "React Native",
-  "Python",
-  "Go",
-  "SQL",
-  "PostgreSQL",
-  "MongoDB",
-  "Django REST",
-  "Supabase",
-  "LangChain",
-  "RAG",
-  "Vector Databases",
-  "AI Integration",
-  "Systems Design",
-  "CI/CD",
-  "REST APIs",
-  "Postman",
-  "Git",
 ];

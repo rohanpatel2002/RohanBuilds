@@ -39,11 +39,14 @@ export function blogJsonLd() {
     "@context": "https://schema.org",
     "@type": "Blog",
     name: `Writing — ${site.name}`,
-    description:
-      "Field notes on systems, AI, backends, and shipping from Rohan Patel.",
+    description: "Field notes on systems, AI, backends, and shipping from Rohan Patel.",
     url: absoluteUrl("/blog"),
     author: { "@type": "Person", name: site.name, url: site.url },
   };
+}
+
+export function postCoverPath(slug: string): string {
+  return `/writing/${slug}.jpg`;
 }
 
 export function blogPostingJsonLd(post: BlogPost) {
@@ -60,15 +63,13 @@ export function blogPostingJsonLd(post: BlogPost) {
       url: site.url,
     },
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    image: absoluteOgImage(),
+    image: absoluteOgImage(postCoverPath(post.slug)),
     keywords: post.keywords.join(", "),
     articleSection: post.tag,
   };
 }
 
-export function breadcrumbJsonLd(
-  items: { name: string; path: string }[],
-) {
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -88,6 +89,7 @@ export function pageSeo({
   type = "website",
   publishedTime,
   tags,
+  image: imagePath,
 }: {
   title: string;
   description: string;
@@ -95,9 +97,10 @@ export function pageSeo({
   type?: "website" | "article";
   publishedTime?: string;
   tags?: string[];
+  image?: string;
 }): { meta: Meta[]; links: LinkTag[] } {
   const url = absoluteUrl(path);
-  const image = absoluteOgImage();
+  const image = absoluteOgImage(imagePath);
 
   const meta: Meta[] = [
     { title },
