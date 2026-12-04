@@ -20,6 +20,16 @@ const SLUG_PHOTO: Record<string, string> = {
   "idempotency-keys-are-product": "/writing/idempotency-keys-are-product.jpg",
   "bff-keeps-fullstack-honest": "/writing/bff-keeps-fullstack-honest.jpg",
   "slos-before-more-dashboards": "/writing/slos-before-more-dashboards.jpg",
+  "lora-finetuning-is-a-product-decision":
+    "/writing/lora-finetuning-is-a-product-decision.jpg",
+  "rag-voice-assistants-in-the-field":
+    "/writing/rag-voice-assistants-in-the-field.jpg",
+  "edge-functions-are-not-a-security-model":
+    "/writing/edge-functions-are-not-a-security-model.jpg",
+  "pgvector-or-qdrant": "/writing/pgvector-or-qdrant.jpg",
+  "hasura-for-domain-validation": "/writing/hasura-for-domain-validation.jpg",
+  "agent-workflows-need-kill-switches":
+    "/writing/agent-workflows-need-kill-switches.jpg",
 };
 
 type Props = {

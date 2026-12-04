@@ -10,13 +10,7 @@ function randomTarget() {
   return TARGET[Math.floor(Math.random() * TARGET.length)];
 }
 
-function GlitchText({
-  displayed,
-  locked,
-}: {
-  displayed: string[];
-  locked: boolean[];
-}) {
+function GlitchText({ displayed, locked }: { displayed: string[]; locked: boolean[] }) {
   return (
     <div className="flex items-center gap-[0.01em]">
       {displayed.map((ch, i) => (
@@ -43,15 +37,21 @@ function GlitchText({
 }
 
 export function Loader({ onComplete }: { onComplete: () => void }) {
-  const [displayed, setDisplayed] = useState<string[]>(() =>
-    TARGET.map(randomTarget),
-  );
+  const [displayed, setDisplayed] = useState<string[]>(() => TARGET.map(randomTarget));
   const [locked, setLocked] = useState<boolean[]>(TARGET.map(() => false));
   const [exit, setExit] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lockedRef = useRef<boolean[]>(TARGET.map(() => false));
 
   useEffect(() => {
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      onComplete();
+      return;
+    }
+
     const scramble = () => {
       setDisplayed((prev) =>
         prev.map((_, i) => (lockedRef.current[i] ? TARGET[i] : randomTarget())),
@@ -61,27 +61,32 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
     timerRef.current = setTimeout(scramble, 50);
 
     TARGET.forEach((_, i) => {
-      setTimeout(() => {
-        lockedRef.current[i] = true;
-        setLocked((prev) => {
-          const n = [...prev];
-          n[i] = true;
-          return n;
-        });
-        setDisplayed((prev) => {
-          const n = [...prev];
-          n[i] = TARGET[i];
-          return n;
-        });
-        if (i === TARGET.length - 1) {
-          setTimeout(() => setExit(true), EXIT_DELAY);
-        }
-      }, SCRAMBLE_DURATION + i * LOCK_STAGGER);
+      setTimeout(
+        () => {
+          lockedRef.current[i] = true;
+          setLocked((prev) => {
+            const n = [...prev];
+            n[i] = true;
+            return n;
+          });
+          setDisplayed((prev) => {
+            const n = [...prev];
+            n[i] = TARGET[i];
+            return n;
+          });
+          if (i === TARGET.length - 1) {
+            setTimeout(() => setExit(true), EXIT_DELAY);
+          }
+        },
+        SCRAMBLE_DURATION + i * LOCK_STAGGER,
+      );
     });
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
+    // ponytail: mount-once boot sequence; onComplete is stable enough for intro
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const panel = {

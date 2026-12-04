@@ -3,8 +3,8 @@ title: Why Deployment Gates Should Read Incidents
 description: Green CI is not safety. The useful gate scores deploy intent against dependency topology, timing, and what already broke you once.
 date: 2026-05-18
 tag: Systems / DevOps
-keywords: deployment gates, CI/CD, incident history, IronClad, DevOps
-relatedProject: ironclad
+keywords: deployment gates, CI/CD, incident history, Relay, DevOps, PaaS
+relatedProject: relay
 draft: false
 ---
 

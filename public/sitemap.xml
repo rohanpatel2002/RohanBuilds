@@ -3,12 +3,19 @@
   <url><loc>https://rohanpatel.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://rohanpatel.dev/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/projects</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rohanpatel.dev/projects/relay</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/projects/ironclad</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/projects/docentra</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/projects/tribunal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/projects/hired-by-algorithm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/resume</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rohanpatel.dev/blog</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rohanpatel.dev/blog/agent-workflows-need-kill-switches</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rohanpatel.dev/blog/hasura-for-domain-validation</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rohanpatel.dev/blog/pgvector-or-qdrant</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rohanpatel.dev/blog/edge-functions-are-not-a-security-model</loc><lastmod>2026-09-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rohanpatel.dev/blog/rag-voice-assistants-in-the-field</loc><lastmod>2026-08-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rohanpatel.dev/blog/lora-finetuning-is-a-product-decision</loc><lastmod>2026-08-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://rohanpatel.dev/blog/eval-harnesses-before-prompt-tweaks</loc><lastmod>2026-07-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://rohanpatel.dev/blog/tool-calls-need-contracts</loc><lastmod>2026-07-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://rohanpatel.dev/blog/idempotency-keys-are-product</loc><lastmod>2026-06-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

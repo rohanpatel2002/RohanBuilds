@@ -9,7 +9,6 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as BlogRouteImport } from './routes/blog'
@@ -20,11 +19,6 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
@@ -77,7 +71,6 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRouteWithChildren
   '/projects': typeof ProjectsRouteWithChildren
   '/resume': typeof ResumeRoute
-  '/services': typeof ServicesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -87,7 +80,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/resume': typeof ResumeRoute
-  '/services': typeof ServicesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -100,7 +92,6 @@ export interface FileRoutesById {
   '/blog': typeof BlogRouteWithChildren
   '/projects': typeof ProjectsRouteWithChildren
   '/resume': typeof ResumeRoute
-  '/services': typeof ServicesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -114,7 +105,6 @@ export interface FileRouteTypes {
     | '/blog'
     | '/projects'
     | '/resume'
-    | '/services'
     | '/blog/$slug'
     | '/projects/$slug'
     | '/blog/'
@@ -124,7 +114,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/resume'
-    | '/services'
     | '/blog/$slug'
     | '/projects/$slug'
     | '/blog'
@@ -136,7 +125,6 @@ export interface FileRouteTypes {
     | '/blog'
     | '/projects'
     | '/resume'
-    | '/services'
     | '/blog/$slug'
     | '/projects/$slug'
     | '/blog/'
@@ -149,18 +137,10 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRouteWithChildren
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ResumeRoute: typeof ResumeRoute
-  ServicesRoute: typeof ServicesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/resume': {
       id: '/resume'
       path: '/resume'
@@ -259,7 +239,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRouteWithChildren,
   ProjectsRoute: ProjectsRouteWithChildren,
   ResumeRoute: ResumeRoute,
-  ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

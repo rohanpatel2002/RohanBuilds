@@ -20,6 +20,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -34,17 +35,18 @@ export const Route = createFileRoute("/projects/$slug")({
       total: projects.length,
     };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: `${loaderData?.project.name ?? "Project"} — Rohan Patel`,
-      },
-      {
-        name: "description",
-        content: loaderData?.project.blurb ?? "Project by Rohan Patel",
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ title: "Project — Rohan Patel" }] };
+    }
+    const { project } = loaderData;
+    const seo = pageSeo({
+      title: `${project.name} — Rohan Patel`,
+      description: project.blurb,
+      path: `/projects/${project.slug}`,
+    });
+    return { meta: seo.meta, links: seo.links };
+  },
   component: ProjectPage,
 });
 
@@ -65,6 +67,24 @@ function ProjectPage() {
     : project.productUrl
       ? "Get the book"
       : null;
+  const highlightsHeading =
+    project.highlightsTitle ?? (project.repoUrl ? "WHAT IT SHIPS" : "WHAT IT TEACHES");
+  const ctaTitle = project.repoUrl ? (
+    <>
+      Open the
+      <br />
+      source<span className="text-accent">.</span>
+    </>
+  ) : (
+    <>
+      Read the
+      <br />
+      book<span className="text-accent">.</span>
+    </>
+  );
+  const ctaBody = project.repoUrl
+    ? "Claims should survive a read of the repo."
+    : "Claims should survive contact with a real hiring funnel.";
 
   const pageRef = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState("BRIEF");
@@ -109,11 +129,7 @@ function ProjectPage() {
   }, [project.slug]);
 
   return (
-    <div
-      className="grain relative min-h-screen bg-background"
-      ref={pageRef}
-      onMouseMove={onMove}
-    >
+    <div className="grain relative min-h-screen bg-background" ref={pageRef} onMouseMove={onMove}>
       <SiteHeader />
 
       {/* Spotlight — unique cursor atmosphere */}
@@ -146,16 +162,12 @@ function ProjectPage() {
               to="/projects"
               className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
             >
-              <ArrowLeft
-                size={14}
-                className="transition-transform group-hover:-translate-x-0.5"
-              />
+              <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
               All work
             </Link>
             <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
               <span>
-                Case {String(index).padStart(2, "0")} /{" "}
-                {String(total).padStart(2, "0")}
+                Case {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </span>
               {project.status && (
                 <>
@@ -276,10 +288,7 @@ function ProjectPage() {
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <CompareLens
-                problem={project.problem ?? ""}
-                solution={project.solution ?? ""}
-              />
+              <CompareLens problem={project.problem ?? ""} solution={project.solution ?? ""} />
             </Reveal>
 
             {project.outcomes && project.outcomes.length > 0 && (
@@ -320,7 +329,7 @@ function ProjectPage() {
                 HOW IT RUNS
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-                End-to-end flow from trigger to decision output.
+                End-to-end flow from trigger to shipped outcome.
               </p>
             </Reveal>
             <ArchitectureTape steps={project.architecture} />
@@ -334,7 +343,7 @@ function ProjectPage() {
                 Capabilities
               </p>
               <h2 className="mt-3 font-display text-4xl uppercase sm:text-5xl md:text-6xl">
-                WHAT IT CATCHES
+                {highlightsHeading}
               </h2>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5">
@@ -401,9 +410,7 @@ function ProjectPage() {
                   <motion.button
                     key={row.layer}
                     type="button"
-                    onClick={() =>
-                      setPinnedLayer(active ? null : row.layer)
-                    }
+                    onClick={() => setPinnedLayer(active ? null : row.layer)}
                     initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -422,9 +429,7 @@ function ProjectPage() {
                     <p className="mt-2 font-display text-2xl uppercase leading-none sm:text-3xl">
                       {row.layer}
                     </p>
-                    <p className="mt-3 font-mono text-xs text-muted-foreground">
-                      {row.tech}
-                    </p>
+                    <p className="mt-3 font-mono text-xs text-muted-foreground">{row.tech}</p>
                   </motion.button>
                 );
               })}
@@ -464,16 +469,12 @@ function ProjectPage() {
               />
               <div className="relative flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.3em] opacity-55">
-                    [ VERIFY ]
-                  </p>
+                  <p className="text-xs font-semibold tracking-[0.3em] opacity-55">[ VERIFY ]</p>
                   <h2 className="mt-5 font-display text-5xl leading-[0.9] sm:text-7xl md:text-8xl">
-                    Open the
-                    <br />
-                    source<span className="text-accent">.</span>
+                    {ctaTitle}
                   </h2>
                   <p className="mt-5 max-w-md text-sm leading-relaxed opacity-70 sm:text-base">
-                    Claims should survive a read of the repo.
+                    {ctaBody}
                   </p>
                 </div>
                 <Magnetic>
@@ -531,13 +532,9 @@ function ProjectPage() {
       {/* Sticky HUD — instrument panel */}
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 sm:bottom-6">
         <div className="pointer-events-auto flex max-w-full items-center gap-3 overflow-x-auto rounded-full border border-border/80 bg-card/90 px-4 py-2.5 shadow-2xl shadow-foreground/10 backdrop-blur-xl sm:gap-5 sm:px-5">
-          <span className="hidden font-display text-sm sm:inline">
-            {project.name}
-          </span>
+          <span className="hidden font-display text-sm sm:inline">{project.name}</span>
           <span className="hidden h-3 w-px bg-border sm:block" />
-          <span className="font-mono text-[10px] tracking-[0.2em] text-accent">
-            {chapter}
-          </span>
+          <span className="font-mono text-[10px] tracking-[0.2em] text-accent">{chapter}</span>
           <span className="h-3 w-px bg-border" />
           <motion.span className="font-mono text-[10px] tabular-nums tracking-wider text-muted-foreground">
             {progressPct}
@@ -564,13 +561,7 @@ function ProjectPage() {
 }
 
 /** Drag right to reveal solution over problem. */
-function CompareLens({
-  problem,
-  solution,
-}: {
-  problem: string;
-  solution: string;
-}) {
+function CompareLens({ problem, solution }: { problem: string; solution: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [pct, setPct] = useState(12);
   const [boxW, setBoxW] = useState(0);
@@ -659,13 +650,8 @@ function CompareLens({
           className="absolute inset-y-0 left-0 z-[1] overflow-hidden rounded-l-[1.75rem] bg-card"
           style={{ width: `${pct}%` }}
         >
-          <div
-            className="h-full p-6 sm:p-10"
-            style={{ width: boxW > 0 ? boxW : "100%" }}
-          >
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-              Solution
-            </p>
+          <div className="h-full p-6 sm:p-10" style={{ width: boxW > 0 ? boxW : "100%" }}>
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">Solution</p>
             <p className="mt-4 max-w-xl text-base font-light leading-[1.75] text-foreground sm:text-lg">
               {solution}
             </p>
@@ -793,9 +779,7 @@ function TypewriterCode({ slug, code }: { slug: string; code: string }) {
           <span className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
           <span className="ml-2 text-[11px] text-gray-500">{slug}.core</span>
           {!done && (
-            <span className="ml-2 animate-pulse font-mono text-[10px] text-accent">
-              streaming…
-            </span>
+            <span className="ml-2 animate-pulse font-mono text-[10px] text-accent">streaming…</span>
           )}
         </div>
         <button
@@ -869,9 +853,7 @@ function ProjectHop({
         isNext ? "sm:text-right" : ""
       }`}
     >
-      <div
-        className={`relative flex items-center gap-2 ${isNext ? "sm:justify-end" : ""}`}
-      >
+      <div className={`relative flex items-center gap-2 ${isNext ? "sm:justify-end" : ""}`}>
         {!isNext && <ArrowLeft size={12} className="text-muted-foreground" />}
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           {label}

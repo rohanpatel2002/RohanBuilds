@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 import { Reveal, WordReveal } from "@/components/Motion";
 import { site } from "@/lib/site";
 import { resume } from "@/lib/resume";
+import { pageSeo } from "@/lib/seo";
 
 /** One act of the system story — long enough to read the beat. */
 const ACT_MS = 6500;
@@ -133,16 +134,17 @@ const MOBILE_BOARDS: {
   },
 ];
 
+const seo = pageSeo({
+  title: "About — Rohan Patel",
+  description:
+    "Software Engineer building production-grade systems across full-stack product engineering, backend architecture, DevOps reliability, and applied AI delivery.",
+  path: "/about",
+});
+
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: [
-      { title: "About — Rohan Patel" },
-      {
-        name: "description",
-        content:
-          "Software Engineer building production-grade systems across full-stack product engineering, backend architecture, DevOps reliability, and applied AI delivery.",
-      },
-    ],
+    meta: seo.meta,
+    links: seo.links,
   }),
   component: About,
 });
@@ -204,30 +206,25 @@ function About() {
               <span className="font-medium text-foreground">
                 production systems that stay reliable under pressure
               </span>
-              . Full-stack products, resilient backend APIs, and AI-assisted
-              workflows — with explicit guarantees for safety, rollback, and
-              operational clarity. The goal is software teams can trust after
-              the demo: tenancy that holds, deploys that reverse, and interfaces
-              that match the contracts underneath.
+              . Full-stack products, resilient backend APIs, and AI-assisted workflows — with
+              explicit guarantees for safety, rollback, and operational clarity. The goal is
+              software teams can trust after the demo: tenancy that holds, deploys that reverse, and
+              interfaces that match the contracts underneath.
             </p>
           </Reveal>
 
           <Reveal delay={0.28}>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
               I currently engineer at{" "}
-              <span className="font-medium text-foreground">
-                Praalak Tech Solutions
-              </span>
-              , where the work spans multi-tenant backends, compliance engines,
-              and AI platforms that have to isolate data correctly under load. I
-              previously contributed research software at the{" "}
+              <span className="font-medium text-foreground">Praalak Tech Solutions</span>, where the
+              work spans multi-tenant backends, compliance engines, and AI platforms that have to
+              isolate data correctly under load. I previously contributed research software at the{" "}
               <span className="font-medium text-foreground">
                 Physical Research Laboratory (PRL, ISRO)
               </span>
-              — scientific pipelines and analysis tooling for polarization
-              camera telemetry. Alongside that I have shipped freelance
-              platforms end to end, authored two peer-reviewed ML papers, and
-              wrote{" "}
+              — scientific pipelines and analysis tooling for polarization camera telemetry.
+              Alongside that I have shipped freelance platforms end to end, authored two
+              peer-reviewed ML papers, and wrote{" "}
               <a
                 href={site.book}
                 target="_blank"
@@ -242,11 +239,10 @@ function About() {
 
           <Reveal delay={0.34}>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              The through-line is the same whether the context is a product team,
-              a research lab, or a client brief: understand the real constraint,
-              design the smallest honest system, and leave behind evidence —
-              tests, boundaries, and decisions — that make the next change safer
-              than the last.
+              The through-line is the same whether the context is a product team, a research lab, or
+              a client brief: understand the real constraint, design the smallest honest system, and
+              leave behind evidence — tests, boundaries, and decisions — that make the next change
+              safer than the last.
             </p>
           </Reveal>
         </div>
@@ -268,8 +264,7 @@ function About() {
               className="mt-3 font-display text-4xl uppercase sm:text-5xl"
             />
             <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-muted-foreground sm:text-lg">
-              Four surfaces, one through-line. Watch a request become a system —
-              then ship.
+              Four surfaces, one through-line. Watch a request become a system — then ship.
             </p>
           </Reveal>
 
@@ -368,9 +363,7 @@ function FocusStory() {
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: paused ? undefined : 1 }}
                   transition={
-                    paused
-                      ? { duration: 0 }
-                      : { duration: ACT_MS / 1000, ease: "linear" }
+                    paused ? { duration: 0 } : { duration: ACT_MS / 1000, ease: "linear" }
                   }
                 />
               )}
@@ -452,10 +445,22 @@ function MobileStoryBoard({ act, reduce }: { act: number; reduce: boolean }) {
         transition={{ duration: 0.45, ease: EASE }}
         className="relative bg-[color-mix(in_oklab,var(--background)_92%,var(--foreground)_4%)] px-4 py-6"
       >
-        <span aria-hidden className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l-2 border-t-2 border-border" />
-        <span aria-hidden className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r-2 border-t-2 border-border" />
-        <span aria-hidden className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b-2 border-l-2 border-border" />
-        <span aria-hidden className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b-2 border-r-2 border-border" />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l-2 border-t-2 border-border"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r-2 border-t-2 border-border"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b-2 border-l-2 border-border"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b-2 border-r-2 border-border"
+        />
 
         <div className="flex flex-col items-stretch gap-0">
           {board.nodes.map((node, i) => (
@@ -570,11 +575,7 @@ function PhoneNode({
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
-      animate={
-        drift && !reduce
-          ? { opacity: 1, y: 0, x: [0, 8, 0] }
-          : { opacity: 1, y: 0, x: 0 }
-      }
+      animate={drift && !reduce ? { opacity: 1, y: 0, x: [0, 8, 0] } : { opacity: 1, y: 0, x: 0 }}
       transition={
         drift && !reduce
           ? {
@@ -642,9 +643,7 @@ function PhoneNode({
             ))}
           </ul>
           {node.detail && (
-            <p className="mt-2.5 font-mono text-[12px] text-muted-foreground">
-              {node.detail}
-            </p>
+            <p className="mt-2.5 font-mono text-[12px] text-muted-foreground">{node.detail}</p>
           )}
         </div>
         <span
@@ -883,9 +882,7 @@ function CodeLine({
     <text
       x={x}
       y={y}
-      className={
-        accent ? "fill-accent" : muted ? "fill-muted-foreground" : "fill-foreground"
-      }
+      className={accent ? "fill-accent" : muted ? "fill-muted-foreground" : "fill-foreground"}
       style={CODE}
     >
       {text}
@@ -972,7 +969,17 @@ function ActLayers({ reduce }: { reduce: boolean }) {
 
   return (
     <g>
-      <Panel x={40} y={56} w={200} h={348} title="REQUEST" delay={0} pulse={run === 0} lapMs={lapMs} hold={hold && run === 0}>
+      <Panel
+        x={40}
+        y={56}
+        w={200}
+        h={348}
+        title="REQUEST"
+        delay={0}
+        pulse={run === 0}
+        lapMs={lapMs}
+        hold={hold && run === 0}
+      >
         <CodeLine x={12} y={24} text="POST /v1/projects" accent />
         <CodeLine x={12} y={44} text="Authorization: Bearer …" muted />
         <CodeLine x={12} y={64} text='{"name":"acme"}' muted />
@@ -987,7 +994,18 @@ function ActLayers({ reduce }: { reduce: boolean }) {
 
       <Arrow x1={240} y1={120} x2={278} y2={120} delay={0.2} />
 
-      <Panel x={288} y={56} w={204} h={100} title="UI" accent delay={0.1} pulse={run === 1} lapMs={lapMs} hold={hold && run === 1}>
+      <Panel
+        x={288}
+        y={56}
+        w={204}
+        h={100}
+        title="UI"
+        accent
+        delay={0.1}
+        pulse={run === 1}
+        lapMs={lapMs}
+        hold={hold && run === 1}
+      >
         <CodeLine x={12} y={24} text="/projects/new" />
         <CodeLine x={12} y={42} text="Form → ProjectDTO" muted />
         <CodeLine x={12} y={60} text="optimistic UI + undo" muted />
@@ -995,7 +1013,18 @@ function ActLayers({ reduce }: { reduce: boolean }) {
 
       <Arrow x1={cx} y1={156} x2={cx} y2={176} delay={0.3} />
 
-      <Panel x={288} y={184} w={204} h={112} title="API" accent delay={0.2} pulse={run === 2} lapMs={lapMs} hold={hold && run === 2}>
+      <Panel
+        x={288}
+        y={184}
+        w={204}
+        h={112}
+        title="API"
+        accent
+        delay={0.2}
+        pulse={run === 2}
+        lapMs={lapMs}
+        hold={hold && run === 2}
+      >
         <CodeLine x={12} y={24} text="handler: CreateProject" />
         <CodeLine x={12} y={42} text="validate(DTO) → ok" muted />
         <CodeLine x={12} y={60} text="authz: can(write)" muted />
@@ -1003,14 +1032,35 @@ function ActLayers({ reduce }: { reduce: boolean }) {
 
       <Arrow x1={cx} y1={296} x2={cx} y2={316} delay={0.4} />
 
-      <Panel x={288} y={324} w={204} h={80} title="SCHEMA" accent delay={0.3} pulse={run === 3} lapMs={lapMs} hold={hold && run === 3}>
+      <Panel
+        x={288}
+        y={324}
+        w={204}
+        h={80}
+        title="SCHEMA"
+        accent
+        delay={0.3}
+        pulse={run === 3}
+        lapMs={lapMs}
+        hold={hold && run === 3}
+      >
         <CodeLine x={12} y={24} text="projects (id, tenant_id," />
         <CodeLine x={12} y={42} text="name, created_at)" muted />
       </Panel>
 
       <Arrow x1={492} y1={240} x2={528} y2={240} delay={0.45} />
 
-      <Panel x={536} y={120} w={340} h={220} title="SHARED CONTRACT" delay={0.35} pulse={run === 4} lapMs={lapMs} hold={hold && run === 4}>
+      <Panel
+        x={536}
+        y={120}
+        w={340}
+        h={220}
+        title="SHARED CONTRACT"
+        delay={0.35}
+        pulse={run === 4}
+        lapMs={lapMs}
+        hold={hold && run === 4}
+      >
         <CodeLine x={14} y={28} text="type Project = {" accent />
         <CodeLine x={26} y={48} text="id: UUID" muted />
         <CodeLine x={26} y={66} text="tenant_id: UUID" muted />
@@ -1030,7 +1080,17 @@ function ActTenants({ reduce }: { reduce: boolean }) {
 
   return (
     <g>
-      <Panel x={36} y={70} w={200} h={150} title="SESSION" delay={0} pulse={run === 0} lapMs={lapMs} hold={hold && run === 0}>
+      <Panel
+        x={36}
+        y={70}
+        w={200}
+        h={150}
+        title="SESSION"
+        delay={0}
+        pulse={run === 0}
+        lapMs={lapMs}
+        hold={hold && run === 0}
+      >
         <CodeLine x={12} y={24} text="JWT" accent />
         <CodeLine x={12} y={44} text='sub: "user_19"' muted />
         <CodeLine x={12} y={62} text='tid: "tenant_a"' accent />
@@ -1038,7 +1098,17 @@ function ActTenants({ reduce }: { reduce: boolean }) {
         <CodeLine x={12} y={98} text="exp: 15m" muted />
       </Panel>
 
-      <Panel x={36} y={240} w={200} h={150} title="EDGE CHECKS" delay={0.1} pulse={run === 1} lapMs={lapMs} hold={hold && run === 1}>
+      <Panel
+        x={36}
+        y={240}
+        w={200}
+        h={150}
+        title="EDGE CHECKS"
+        delay={0.1}
+        pulse={run === 1}
+        lapMs={lapMs}
+        hold={hold && run === 1}
+      >
         <CodeLine x={12} y={24} text="✓ signature valid" />
         <CodeLine x={12} y={44} text="✓ tenant claim set" />
         <CodeLine x={12} y={64} text="✓ rate limit ok" muted />
@@ -1048,7 +1118,18 @@ function ActTenants({ reduce }: { reduce: boolean }) {
       <Arrow x1={236} y1={145} x2={272} y2={145} delay={0.2} />
       <Arrow x1={236} y1={300} x2={272} y2={300} delay={0.25} />
 
-      <Panel x={280} y={70} w={220} h={320} title="API + POLICY" accent delay={0.15} pulse={run === 2} lapMs={lapMs} hold={hold && run === 2}>
+      <Panel
+        x={280}
+        y={70}
+        w={220}
+        h={320}
+        title="API + POLICY"
+        accent
+        delay={0.15}
+        pulse={run === 2}
+        lapMs={lapMs}
+        hold={hold && run === 2}
+      >
         <CodeLine x={12} y={24} text="Go / Node service" />
         <CodeLine x={12} y={48} text="1. parse JWT" muted />
         <CodeLine x={12} y={66} text="2. authorize action" muted />
@@ -1083,14 +1164,34 @@ function ActTenants({ reduce }: { reduce: boolean }) {
 
       <Arrow x1={500} y1={200} x2={528} y2={200} delay={0.35} />
 
-      <Panel x={560} y={70} w={320} h={140} title="TENANT A · rows" delay={0.4} pulse={run === 3} lapMs={lapMs} hold={hold && run === 3}>
+      <Panel
+        x={560}
+        y={70}
+        w={320}
+        h={140}
+        title="TENANT A · rows"
+        delay={0.4}
+        pulse={run === 3}
+        lapMs={lapMs}
+        hold={hold && run === 3}
+      >
         <CodeLine x={12} y={24} text="id        tenant_id   name" muted />
         <CodeLine x={12} y={44} text="p_01      tenant_a   acme" />
         <CodeLine x={12} y={62} text="p_04      tenant_a   north" />
         <CodeLine x={12} y={88} text="policy: tenant_id = tid()" accent />
       </Panel>
 
-      <Panel x={560} y={230} w={320} h={160} title="TENANT B · rows" delay={0.5} pulse={run === 4} lapMs={lapMs} hold={hold && run === 4}>
+      <Panel
+        x={560}
+        y={230}
+        w={320}
+        h={160}
+        title="TENANT B · rows"
+        delay={0.5}
+        pulse={run === 4}
+        lapMs={lapMs}
+        hold={hold && run === 4}
+      >
         <CodeLine x={12} y={24} text="id        tenant_id   name" muted />
         <CodeLine x={12} y={44} text="p_02      tenant_b   helix" />
         <CodeLine x={12} y={62} text="p_09      tenant_b   orbit" />
@@ -1107,14 +1208,34 @@ function ActModel({ reduce }: { reduce: boolean }) {
 
   return (
     <g>
-      <Panel x={36} y={90} w={150} h={120} title="QUERY" delay={0} pulse={run === 0} lapMs={lapMs} hold={hold && run === 0}>
+      <Panel
+        x={36}
+        y={90}
+        w={150}
+        h={120}
+        title="QUERY"
+        delay={0}
+        pulse={run === 0}
+        lapMs={lapMs}
+        hold={hold && run === 0}
+      >
         <CodeLine x={12} y={24} text="user ask" />
         <CodeLine x={12} y={44} text="+ tenant_a" accent />
         <CodeLine x={12} y={64} text="auth context" muted />
       </Panel>
       <Arrow x1={186} y1={150} x2={218} y2={150} delay={0.15} />
 
-      <Panel x={226} y={78} w={160} h={144} title="EMBED" delay={0.1} pulse={run === 1} lapMs={lapMs} hold={hold && run === 1}>
+      <Panel
+        x={226}
+        y={78}
+        w={160}
+        h={144}
+        title="EMBED"
+        delay={0.1}
+        pulse={run === 1}
+        lapMs={lapMs}
+        hold={hold && run === 1}
+      >
         <CodeLine x={12} y={24} text="vectorize" />
         <CodeLine x={12} y={44} text="dim: 1536" muted />
         <CodeLine x={12} y={64} text="model: emb-3" muted />
@@ -1122,7 +1243,18 @@ function ActModel({ reduce }: { reduce: boolean }) {
       </Panel>
       <Arrow x1={386} y1={150} x2={418} y2={150} delay={0.25} />
 
-      <Panel x={426} y={60} w={190} h={180} title="RETRIEVE" accent delay={0.2} pulse={run === 2} lapMs={lapMs} hold={hold && run === 2}>
+      <Panel
+        x={426}
+        y={60}
+        w={190}
+        h={180}
+        title="RETRIEVE"
+        accent
+        delay={0.2}
+        pulse={run === 2}
+        lapMs={lapMs}
+        hold={hold && run === 2}
+      >
         <CodeLine x={12} y={24} text="pgvector top-k" />
         <CodeLine x={12} y={44} text="filter: tenant_id" accent />
         <CodeLine x={12} y={64} text="k = 6" muted />
@@ -1132,14 +1264,34 @@ function ActModel({ reduce }: { reduce: boolean }) {
       </Panel>
       <Arrow x1={616} y1={150} x2={648} y2={150} delay={0.35} />
 
-      <Panel x={656} y={78} w={220} h={144} title="MODEL + GATE" delay={0.3} pulse={run === 3} lapMs={lapMs} hold={hold && run === 3}>
+      <Panel
+        x={656}
+        y={78}
+        w={220}
+        h={144}
+        title="MODEL + GATE"
+        delay={0.3}
+        pulse={run === 3}
+        lapMs={lapMs}
+        hold={hold && run === 3}
+      >
         <CodeLine x={12} y={24} text="prompt + citations" />
         <CodeLine x={12} y={44} text="eval: grounded?" accent />
         <CodeLine x={12} y={64} text="log tool calls" muted />
         <CodeLine x={12} y={84} text="kill switch: OFF" accent />
       </Panel>
 
-      <Panel x={36} y={280} w={840} h={120} title="PRODUCTION SURFACE" delay={0.45} pulse={run === 4} lapMs={lapMs} hold={hold && run === 4}>
+      <Panel
+        x={36}
+        y={280}
+        w={840}
+        h={120}
+        title="PRODUCTION SURFACE"
+        delay={0.45}
+        pulse={run === 4}
+        lapMs={lapMs}
+        hold={hold && run === 4}
+      >
         <CodeLine x={16} y={28} text="auth on every tool call" />
         <CodeLine x={240} y={28} text="eval suite on deploy" muted />
         <CodeLine x={460} y={28} text="rollback = feature flag" accent />
@@ -1156,7 +1308,17 @@ function ActShip({ reduce }: { reduce: boolean }) {
 
   return (
     <g>
-      <Panel x={36} y={70} w={220} h={300} title="BRIEF" delay={0} pulse={run === 0} lapMs={lapMs} hold={hold && run === 0}>
+      <Panel
+        x={36}
+        y={70}
+        w={220}
+        h={300}
+        title="BRIEF"
+        delay={0}
+        pulse={run === 0}
+        lapMs={lapMs}
+        hold={hold && run === 0}
+      >
         <CodeLine x={12} y={24} text="“make it work”" muted />
         <CodeLine x={12} y={44} text="unclear users" muted />
         <CodeLine x={12} y={64} text="no success metric" muted />
@@ -1171,11 +1333,7 @@ function ActShip({ reduce }: { reduce: boolean }) {
 
       <motion.g
         initial={{ opacity: 0, x: -8 }}
-        animate={
-          reduce
-            ? { opacity: 1, x: 0 }
-            : { opacity: 1, x: [0, 28, 0] }
-        }
+        animate={reduce ? { opacity: 1, x: 0 } : { opacity: 1, x: [0, 28, 0] }}
         transition={
           reduce
             ? { duration: 0.55, delay: 0.25, ease: EASE }
@@ -1188,7 +1346,18 @@ function ActShip({ reduce }: { reduce: boolean }) {
               }
         }
       >
-        <Panel x={308} y={70} w={300} h={300} title="OWNED SYSTEM" accent delay={0} pulse={run === 1} lapMs={lapMs} hold={hold && run === 1}>
+        <Panel
+          x={308}
+          y={70}
+          w={300}
+          h={300}
+          title="OWNED SYSTEM"
+          accent
+          delay={0}
+          pulse={run === 1}
+          lapMs={lapMs}
+          hold={hold && run === 1}
+        >
           <CodeLine x={12} y={24} text="✓ CI + deploy path" />
           <CodeLine x={12} y={44} text="✓ RLS + authz tests" />
           <CodeLine x={12} y={64} text="✓ rollback runbook" />
@@ -1204,7 +1373,17 @@ function ActShip({ reduce }: { reduce: boolean }) {
 
       <Arrow x1={640} y1={210} x2={678} y2={210} delay={0.45} dashed />
 
-      <Panel x={686} y={110} w={200} h={220} title="HANDOFF" delay={0.5} pulse={run === 2} lapMs={lapMs} hold={hold && run === 2}>
+      <Panel
+        x={686}
+        y={110}
+        w={200}
+        h={220}
+        title="HANDOFF"
+        delay={0.5}
+        pulse={run === 2}
+        lapMs={lapMs}
+        hold={hold && run === 2}
+      >
         <CodeLine x={12} y={24} text="README" />
         <CodeLine x={12} y={44} text="ADRs" muted />
         <CodeLine x={12} y={64} text="dashboards" muted />

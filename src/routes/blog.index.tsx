@@ -17,7 +17,15 @@ const seo = pageSeo({
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: seo.meta,
-    links: seo.links,
+    links: [
+      ...seo.links,
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "Writing — Rohan Patel",
+        href: "/rss.xml",
+      },
+    ],
     scripts: [jsonLdScript([blogJsonLd(), personJsonLd()])],
   }),
   component: BlogIndex,
@@ -119,7 +127,8 @@ function BlogIndex() {
                   <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
-                        Featured · {formatPostDate(featured.date)}
+                        Featured · {formatPostDate(featured.date)} · {featured.readingMinutes} min
+                        read
                       </p>
                       <h2 className="mt-4 font-display text-3xl leading-[0.92] transition-colors group-hover:text-accent sm:text-5xl lg:text-6xl">
                         {featured.title}
@@ -150,14 +159,10 @@ function BlogIndex() {
                     params={{ slug: p.slug }}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5"
                   >
-                    <PostCover
-                      slug={p.slug}
-                      tag={p.tag}
-                      className="aspect-[16/10] w-full"
-                    />
+                    <PostCover slug={p.slug} tag={p.tag} className="aspect-[16/10] w-full" />
                     <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                        {formatPostDate(p.date)}
+                        {formatPostDate(p.date)} · {p.readingMinutes} min read
                       </p>
                       <h3 className="mt-3 font-display text-2xl leading-[0.95] transition-colors group-hover:text-accent sm:text-3xl">
                         {p.title}

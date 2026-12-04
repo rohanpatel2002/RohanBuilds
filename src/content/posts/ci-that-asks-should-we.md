@@ -3,8 +3,8 @@ title: CI That Asks “Should We?” Not Just “Can We?”
 description: ALLOW, WARN, and BLOCK are a culture, not a badge color. How to design promotion decisions humans will respect.
 date: 2026-04-22
 tag: Systems / DevOps
-keywords: CI/CD, deployment culture, ALLOW WARN BLOCK, release engineering, IronClad
-relatedProject: ironclad
+keywords: CI/CD, deployment culture, ALLOW WARN BLOCK, release engineering, Relay, PaaS
+relatedProject: relay
 draft: false
 ---
 

@@ -7,17 +7,19 @@ import { Reveal, Magnetic } from "@/components/Motion";
 import { site } from "@/lib/site";
 import { resume, type ResumeRole } from "@/lib/resume";
 import { useContactModal } from "@/hooks/use-contact-modal";
+import { pageSeo } from "@/lib/seo";
+
+const seo = pageSeo({
+  title: "Résumé — Rohan Patel",
+  description:
+    "Résumé of Rohan Patel — Software Engineer focused on full-stack, DevOps, and applied AI systems.",
+  path: "/resume",
+});
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
-    meta: [
-      { title: "Résumé — Rohan Patel" },
-      {
-        name: "description",
-        content:
-          "Résumé of Rohan Patel — Software Engineer focused on full-stack, DevOps, and applied AI systems.",
-      },
-    ],
+    meta: seo.meta,
+    links: seo.links,
   }),
   component: Resume,
 });
@@ -58,13 +60,11 @@ function Resume() {
                   <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
                     {site.title}
                     <span className="mx-2 text-border">·</span>
-                    <span className="text-muted-foreground">
-                      {resume.location}
-                    </span>
+                    <span className="text-muted-foreground">{resume.location}</span>
                   </p>
                   <p className="mt-4 text-[14px] font-light leading-relaxed text-muted-foreground sm:text-[15px]">
-                    Full-stack systems, resilient backends, and applied AI —
-                    built to ship and stay operable.
+                    Full-stack systems, resilient backends, and applied AI — built to ship and stay
+                    operable.
                   </p>
                 </div>
 
@@ -128,16 +128,13 @@ function Resume() {
                 />
 
                 <div className="relative">
-                  <p className="text-xs font-semibold tracking-[0.3em] opacity-70">
-                    [ DOWNLOAD ]
-                  </p>
+                  <p className="text-xs font-semibold tracking-[0.3em] opacity-70">[ DOWNLOAD ]</p>
                   <h2 className="mt-3 font-display text-[clamp(1.85rem,7.5vw,3.25rem)] leading-none whitespace-nowrap">
                     Get the résumé
                     <span className="text-accent">.</span>
                   </h2>
                   <p className="mx-auto mt-3 max-w-[22rem] text-[13px] font-light leading-relaxed opacity-80 md:mx-0 sm:text-sm">
-                    Experience, projects, and stack — ready for roles or client
-                    work.
+                    Experience, projects, and stack — ready for roles or client work.
                   </p>
                 </div>
 
@@ -222,9 +219,7 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ SUMMARY ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Overview
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Overview</h2>
                 <p className="mt-8 text-lg font-light leading-[1.8] text-muted-foreground sm:text-xl sm:leading-[1.75]">
                   <span className="text-foreground">{resume.summary}</span>
                 </p>
@@ -239,9 +234,7 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ EXPERIENCE ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Where I&apos;ve worked
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Where I&apos;ve worked</h2>
               </Reveal>
               <div className="mt-12 space-y-16">
                 {resume.experience.map((role, i) => (
@@ -260,9 +253,7 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ FREELANCE ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Client work
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Client work</h2>
               </Reveal>
               <div className="mt-12 space-y-16">
                 {resume.freelance.map((role, i) => (
@@ -281,18 +272,14 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ PROJECTS ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Selected builds
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Selected builds</h2>
               </Reveal>
               <div className="mt-12 divide-y divide-border border-y border-border">
                 {resume.projects.map((project, i) => (
                   <Reveal key={project.name} delay={Math.min(i * 0.05, 0.15)}>
                     <div className="py-8">
                       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        <h3 className="font-display text-2xl sm:text-3xl">
-                          {project.name}
-                        </h3>
+                        <h3 className="font-display text-2xl sm:text-3xl">{project.name}</h3>
                         {project.slug ? (
                           <Link
                             to="/projects/$slug"
@@ -309,10 +296,7 @@ function Resume() {
                             key={point}
                             className="flex gap-3 text-[15px] font-light leading-relaxed text-muted-foreground"
                           >
-                            <span
-                              aria-hidden
-                              className="mt-[0.7em] h-px w-3 shrink-0 bg-accent"
-                            />
+                            <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
                             <span>{point}</span>
                           </li>
                         ))}
@@ -331,9 +315,7 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ SKILLS ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Stack
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Stack</h2>
               </Reveal>
               <div className="mt-12 divide-y divide-border border-y border-border">
                 {resume.skills.map((group, i) => (
@@ -359,9 +341,7 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ PUBLICATIONS ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Research
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Research</h2>
               </Reveal>
               <div className="mt-10 space-y-8">
                 {resume.publications.map((pub, i) => (
@@ -390,19 +370,16 @@ function Resume() {
                 <p className="text-xs font-semibold tracking-[0.3em] text-muted-foreground">
                   [ BOOK ]
                 </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-                  Hired by an Algorithm.
-                </h2>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">Hired by an Algorithm.</h2>
               </Reveal>
               <Reveal delay={0.08}>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
                   Self-published · Jun 2025 · Amazon Kindle
                 </p>
                 <p className="mt-6 max-w-2xl text-[15px] font-light leading-relaxed text-muted-foreground sm:text-base">
-                  A field guide to how ATS and hiring algorithms parse resumes —
-                  turning parser behavior into concrete writing rules so
-                  applications survive the algorithmic gate without losing
-                  clarity.
+                  A field guide to how ATS and hiring algorithms parse resumes — turning parser
+                  behavior into concrete writing rules so applications survive the algorithmic gate
+                  without losing clarity.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -479,9 +456,7 @@ function RoleEntry({ role }: { role: ResumeRole }) {
   return (
     <article>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="font-display text-3xl leading-[0.95] sm:text-4xl">
-          {role.org}
-        </h3>
+        <h3 className="font-display text-3xl leading-[0.95] sm:text-4xl">{role.org}</h3>
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
           {role.period}
         </p>
@@ -489,10 +464,7 @@ function RoleEntry({ role }: { role: ResumeRole }) {
       <p className="mt-2 text-sm font-medium text-accent">
         {role.role}
         {role.location ? (
-          <span className="font-normal text-muted-foreground">
-            {" "}
-            · {role.location}
-          </span>
+          <span className="font-normal text-muted-foreground"> · {role.location}</span>
         ) : null}
       </p>
 
@@ -510,10 +482,7 @@ function RoleEntry({ role }: { role: ResumeRole }) {
                   key={point}
                   className="flex gap-3 text-[15px] font-light leading-relaxed text-muted-foreground"
                 >
-                  <span
-                    aria-hidden
-                    className="mt-[0.7em] h-px w-3 shrink-0 bg-accent"
-                  />
+                  <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
                   <span>{point}</span>
                 </li>
               ))}

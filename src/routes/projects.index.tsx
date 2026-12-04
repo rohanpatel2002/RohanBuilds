@@ -3,17 +3,19 @@ import { motion } from "framer-motion";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 import { Reveal, WordReveal } from "@/components/Motion";
 import { projects } from "@/lib/data";
+import { pageSeo } from "@/lib/seo";
+
+const seo = pageSeo({
+  title: "Projects — Rohan Patel",
+  description:
+    "Selected works by Rohan Patel — self-hosted PaaS, deployment safety, AI document retrieval, code review automation, and published research.",
+  path: "/projects",
+});
 
 export const Route = createFileRoute("/projects/")({
   head: () => ({
-    meta: [
-      { title: "Projects — Rohan Patel" },
-      {
-        name: "description",
-        content:
-          "Selected works by Rohan Patel — production systems spanning deployment safety, AI document retrieval, code review automation, and published research.",
-      },
-    ],
+    meta: seo.meta,
+    links: seo.links,
   }),
   component: ProjectsIndex,
 });
@@ -48,11 +50,7 @@ function ProjectsIndex() {
           <div className="mt-12 grid gap-5 sm:mt-16 sm:gap-6 md:grid-cols-2">
             {projects.map((p, i) => (
               <Reveal key={p.slug} delay={Math.min(i * 0.08, 0.24)}>
-                <Link
-                  to="/projects/$slug"
-                  params={{ slug: p.slug }}
-                  className="block h-full"
-                >
+                <Link to="/projects/$slug" params={{ slug: p.slug }} className="block h-full">
                   <motion.article
                     whileHover={{ y: -4 }}
                     transition={{ type: "spring", stiffness: 260, damping: 24 }}

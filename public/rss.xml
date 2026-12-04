@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writing — Rohan Patel</title>
+    <link>https://rohanpatel.dev/blog</link>
+    <description>Field notes on systems, AI, backends, and shipping from Rohan Patel.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 04 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://rohanpatel.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent Workflows Need Kill Switches</title>
+      <link>https://rohanpatel.dev/blog/agent-workflows-need-kill-switches</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/agent-workflows-need-kill-switches</guid>
+      <pubDate>Wed, 04 Nov 2026 12:00:00 GMT</pubDate>
+      <description>LangGraph loops are powerful until they are expensive, stuck, or wrong with confidence. Production agents need budgets, timeouts, and a human gate — not vibes.</description>
+    </item>
+    <item>
+      <title>Hasura for Domain Validation</title>
+      <link>https://rohanpatel.dev/blog/hasura-for-domain-validation</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/hasura-for-domain-validation</guid>
+      <pubDate>Fri, 16 Oct 2026 12:00:00 GMT</pubDate>
+      <description>GraphQL is not only a frontend convenience. Paired with a Go compliance engine, Hasura becomes the typed read path that feeds rules — and surfaces failures in real time.</description>
+    </item>
+    <item>
+      <title>pgvector or Qdrant?</title>
+      <link>https://rohanpatel.dev/blog/pgvector-or-qdrant</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/pgvector-or-qdrant</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 GMT</pubDate>
+      <description>Postgres with pgvector keeps your stack boring until scale or query shape forces a split. Know the exit criteria before you operate two systems of record.</description>
+    </item>
+    <item>
+      <title>Edge Functions Are Not a Security Model</title>
+      <link>https://rohanpatel.dev/blog/edge-functions-are-not-a-security-model</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/edge-functions-are-not-a-security-model</guid>
+      <pubDate>Thu, 10 Sep 2026 12:00:00 GMT</pubDate>
+      <description>Serverless at the edge is a deploy shape. Row-Level Security and session auth are still the isolation story — especially when service roles make everything “work.”</description>
+    </item>
+    <item>
+      <title>RAG Voice Assistants in the Field</title>
+      <link>https://rohanpatel.dev/blog/rag-voice-assistants-in-the-field</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/rag-voice-assistants-in-the-field</guid>
+      <pubDate>Sat, 22 Aug 2026 12:00:00 GMT</pubDate>
+      <description>Hands-busy users do not read chat transcripts. Voice plus retrieval has to survive noise, offline gaps, and answers that must stay grounded in local data.</description>
+    </item>
+    <item>
+      <title>LoRA Fine-Tuning Is a Product Decision</title>
+      <link>https://rohanpatel.dev/blog/lora-finetuning-is-a-product-decision</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/lora-finetuning-is-a-product-decision</guid>
+      <pubDate>Wed, 05 Aug 2026 12:00:00 GMT</pubDate>
+      <description>Adapters feel cheap compared to training from scratch. Owning a fine-tune still means data contracts, evals, and a rollback path — not just a PEFT script.</description>
+    </item>
+    <item>
+      <title>Eval Harnesses Before Prompt Tweaks</title>
+      <link>https://rohanpatel.dev/blog/eval-harnesses-before-prompt-tweaks</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/eval-harnesses-before-prompt-tweaks</guid>
+      <pubDate>Sat, 18 Jul 2026 12:00:00 GMT</pubDate>
+      <description>Prompt tinkering feels like progress. A fixed eval set is what tells you whether the model got better or you got lucky.</description>
+    </item>
+    <item>
+      <title>Tool Calls Need Contracts</title>
+      <link>https://rohanpatel.dev/blog/tool-calls-need-contracts</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/tool-calls-need-contracts</guid>
+      <pubDate>Wed, 08 Jul 2026 12:00:00 GMT</pubDate>
+      <description>Agents that can call anything will eventually call the wrong thing. Production tool use is an API design problem with a model in the loop.</description>
+    </item>
+    <item>
+      <title>Idempotency Keys Are a Product Feature</title>
+      <link>https://rohanpatel.dev/blog/idempotency-keys-are-product</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/idempotency-keys-are-product</guid>
+      <pubDate>Sun, 28 Jun 2026 12:00:00 GMT</pubDate>
+      <description>Retries are inevitable. Double charges and duplicate rows are optional — if the API treats idempotency as part of the user promise.</description>
+    </item>
+    <item>
+      <title>A BFF Keeps Full-Stack Honest</title>
+      <link>https://rohanpatel.dev/blog/bff-keeps-fullstack-honest</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/bff-keeps-fullstack-honest</guid>
+      <pubDate>Sun, 14 Jun 2026 12:00:00 GMT</pubDate>
+      <description>When the UI talks to five microservices directly, “full-stack” becomes glue debt. A backend-for-frontend is how product shape stays intentional.</description>
+    </item>
+    <item>
+      <title>SLOs Before More Dashboards</title>
+      <link>https://rohanpatel.dev/blog/slos-before-more-dashboards</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/slos-before-more-dashboards</guid>
+      <pubDate>Tue, 02 Jun 2026 12:00:00 GMT</pubDate>
+      <description>Another Grafana board will not tell you when to page. Service level objectives turn metrics into decisions people can defend.</description>
+    </item>
+    <item>
+      <title>Why Deployment Gates Should Read Incidents</title>
+      <link>https://rohanpatel.dev/blog/deployment-gates-read-incidents</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/deployment-gates-read-incidents</guid>
+      <pubDate>Mon, 18 May 2026 12:00:00 GMT</pubDate>
+      <description>Green CI is not safety. The useful gate scores deploy intent against dependency topology, timing, and what already broke you once.</description>
+    </item>
+    <item>
+      <title>Blast Radius Is a Product Feature</title>
+      <link>https://rohanpatel.dev/blog/blast-radius-as-a-product-feature</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/blast-radius-as-a-product-feature</guid>
+      <pubDate>Mon, 04 May 2026 12:00:00 GMT</pubDate>
+      <description>Dependency graphs are not only for architects. Making blast radius visible at deploy time changes who can say no — and why.</description>
+    </item>
+    <item>
+      <title>CI That Asks “Should We?” Not Just “Can We?”</title>
+      <link>https://rohanpatel.dev/blog/ci-that-asks-should-we</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/ci-that-asks-should-we</guid>
+      <pubDate>Wed, 22 Apr 2026 12:00:00 GMT</pubDate>
+      <description>ALLOW, WARN, and BLOCK are a culture, not a badge color. How to design promotion decisions humans will respect.</description>
+    </item>
+    <item>
+      <title>AI Reviewing AI: The Missing Layer</title>
+      <link>https://rohanpatel.dev/blog/ai-reviewing-ai</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/ai-reviewing-ai</guid>
+      <pubDate>Sun, 12 Apr 2026 12:00:00 GMT</pubDate>
+      <description>When models write the PR, classic review still misses context the model never saw. A field report from building Tribunal.</description>
+    </item>
+    <item>
+      <title>Topology-Aware Code Review</title>
+      <link>https://rohanpatel.dev/blog/topology-aware-code-review</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/topology-aware-code-review</guid>
+      <pubDate>Mon, 30 Mar 2026 12:00:00 GMT</pubDate>
+      <description>A green unit test cannot see the service next door. Architecture risk belongs in the pull request, not the outage channel.</description>
+    </item>
+    <item>
+      <title>RAG in Multi-Tenant Production</title>
+      <link>https://rohanpatel.dev/blog/rag-in-multi-tenant-production</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/rag-in-multi-tenant-production</guid>
+      <pubDate>Sat, 14 Mar 2026 12:00:00 GMT</pubDate>
+      <description>Embeddings are easy. Isolating tenant context under Row-Level Security while the model answers in real time is the real exam.</description>
+    </item>
+    <item>
+      <title>Building Semantic Search in Go with pgvector</title>
+      <link>https://rohanpatel.dev/blog/semantic-search-go-pgvector</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/semantic-search-go-pgvector</guid>
+      <pubDate>Sat, 28 Feb 2026 12:00:00 GMT</pubDate>
+      <description>Notes from shipping Docentra — JWT-guarded libraries, FastEmbed pipelines, and where Postgres earns its keep for embeddings.</description>
+    </item>
+    <item>
+      <title>Multi-Tenant Postgres with RLS Without Shooting Yourself</title>
+      <link>https://rohanpatel.dev/blog/multi-tenant-postgres-rls</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/multi-tenant-postgres-rls</guid>
+      <pubDate>Mon, 16 Feb 2026 12:00:00 GMT</pubDate>
+      <description>Row-Level Security is a seatbelt. Application filters are a sticky note. Lessons from shipping tenant isolation on Supabase and Postgres.</description>
+    </item>
+    <item>
+      <title>Compliance Engines in Go</title>
+      <link>https://rohanpatel.dev/blog/compliance-engines-in-go</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/compliance-engines-in-go</guid>
+      <pubDate>Mon, 02 Feb 2026 12:00:00 GMT</pubDate>
+      <description>Certificate windows, multi-site shipments, and why business rules belong in a testable Go engine — not a spreadsheet and a prayer.</description>
+    </item>
+    <item>
+      <title>Offline-First Field Apps That Still Sync</title>
+      <link>https://rohanpatel.dev/blog/offline-first-field-apps</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/offline-first-field-apps</guid>
+      <pubDate>Tue, 20 Jan 2026 12:00:00 GMT</pubDate>
+      <description>Crop advice in Gujarati and Hindi does not care about your café Wi‑Fi assumptions. Building ClimaGrowth for real fields.</description>
+    </item>
+    <item>
+      <title>Ambiguous Briefs and Forward-Deployed Habits</title>
+      <link>https://rohanpatel.dev/blog/ambiguous-briefs-forward-deployed</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/ambiguous-briefs-forward-deployed</guid>
+      <pubDate>Thu, 08 Jan 2026 12:00:00 GMT</pubDate>
+      <description>When the client cannot specify the system yet, shipping still has a method. Habits from freelance and customer-facing delivery.</description>
+    </item>
+    <item>
+      <title>Hired by an Algorithm: Lessons from Writing the Book</title>
+      <link>https://rohanpatel.dev/blog/hired-by-an-algorithm-lessons</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/hired-by-an-algorithm-lessons</guid>
+      <pubDate>Thu, 18 Dec 2025 12:00:00 GMT</pubDate>
+      <description>What resume parsers actually reward — context density, canonical sections, and why structure is a product decision.</description>
+    </item>
+    <item>
+      <title>Scientific Software That Keeps Up With the Instrument</title>
+      <link>https://rohanpatel.dev/blog/scientific-software-stokes-maps</link>
+      <guid isPermaLink="true">https://rohanpatel.dev/blog/scientific-software-stokes-maps</guid>
+      <pubDate>Tue, 02 Dec 2025 12:00:00 GMT</pubDate>
+      <description>Polarization camera telemetry, Stokes maps, and cutting frame-update latency with NumPy and QThreads at PRL.</description>
+    </item>
+  </channel>
+</rss>
